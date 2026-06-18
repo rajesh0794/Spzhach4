@@ -1,44 +1,47 @@
 import java.util.Random;
 import java.util.Scanner;
-public class GuessNumber {
-    public static void main(String[] args) {
-       
-            int randomNumber = r.nextInt(100) + 1;
-            int count = 0;
-            int max = 5;
-            System.out.println("Number Guessing:");
-            System.out.println("can u guess No Between the 1 - 100");
-            System.out.println("You have " + max + " chances");
-            while (count < max) {
-                System.out.print("Enter your guess: ");
-                int guess = sc.nextInt();
-                if (guess < 1 || guess > 100) {
-                    System.out.println("Enter a number between 1 and 100");
-                    continue;
-                }
-                count++;
-                if (guess == randomNumber) {
+public class Task2 {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+Random random = new Random();
+char ci;
+do {
+    int rn = random.nextInt(100) + 1;
+    int c = 0;
+    int mx = 5;
+    System.out.println("Number can guess:");
+    System.out.println("can u guess Numbers Between the 1 - 100");
+    System.out.println("You have changes upto  " + mx + " ");
+    while (c < mx) {
+    System.out.print("Enter your guess number : ");
+    int gs = sc.nextInt();
+    if (gs < 1 || gs > 100) {
+    System.out.println("Enter a number between 1 to 100");
+    continue;
+    }
+    c++;
+                if (gs == rn) {
                     System.out.println("Correct!");
-                    System.out.println("You guessed the number in " + count + " attempts.");
+                    System.out.println("You guessed the number in " + c + " attempts.");
                     break;
                 }
-                if (Math.abs(guess - randomNumber) <= 5) {
+                if (Math.abs(gs - rn) <= 5) {
                     System.out.println("Very close!");
                 }
-                if (guess < randomNumber) {
-                    System.out.println("Too low");
+                if (gs < rn) {
+                    System.out.println("too low need to increase That");
                 } else {
-                    System.out.println("Too high");
+                    System.out.println("too high need to decrease that ");
                 }
-                System.out.println("Attempts left: " + (max - count));
+                System.out.println("U Have Chances left" + (mx - c));
             }
-            if (count == max) {
-                System.out.println("Game Over");
-                System.out.println("The number was " + randomNumber);
+            if (c == mx) {
+                System.out.println("Game as Been over..");
+                System.out.println("The number was " + rn);
             }
-            System.out.print("Play again? (Y/N): ");
-            choice = sc.next().charAt(0);
-        } while (choice == 'Y' || choice == 'y');
+            System.out.print("Need to Play again.. (Y/N): ");
+            ci = sc.next().charAt(0);
+        } while (ci == 'Y' || ci == 'y');
         System.out.println("Thank you for playing.");
         sc.close();
     }
